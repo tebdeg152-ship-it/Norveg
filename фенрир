@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Викторина о Норвегии</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #eef6ff;
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .question {
+      margin-bottom: 20px;
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin: 5px 0;
+    }
+    button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #dff0d8;
+      border-radius: 8px;
+      display: none;
+    }
+    .correct {
+      border-left: 5px solid #4CAF50;
+      background-color: #e8f5e9;
+    }
+    .incorrect {
+      border-left: 5px solid #f44336;
+      background-color: #ffebee;
+    }
+  </style>
+</head>
+<body>
+  <h1>🇳🇴 Викторина: Что ты знаешь о Норвегии?</h1>
+  <form id="quizForm">
+    <div class="question" id="q1">
+      <strong>1. Столица Норвегии?</strong>
+      <label><input type="radio" name="q1" value="Осло"> Осло</label>
+      <label><input type="radio" name="q1" value="Берген"> Берген</label>
+      <label><input type="radio" name="q1" value="Тронхейм"> Тронхейм</label>
+    </div>
+
+    <div class="question" id="q2">
+      <strong>2. Какой фьорд самый известный?</strong>
+      <label><input type="radio" name="q2" value="Гейрангер"> Гейрангер</label>
+      <label><input type="radio" name="q2" value="Согнефьорд"> Согнефьорд</label>
+      <label><input type="radio" name="q2" value="Нэройфьорд"> Нэройфьорд</label>
+    </div>
+
+    <div class="question" id="q3">
+      <strong>3. Какой язык официальный в Норвегии?</strong>
+      <label><input type="radio" name="q3" value="Норвежский"> Норвежский</label>
+      <label><input type="radio" name="q3" value="Шведский"> Шведский</label>
+      <label><input type="radio" name="q3" value="Датский"> Датский</label>
+    </div>
+
+    <div class="question" id="q4">
+      <strong>4. Как называется традиционная норвежская рыба?</strong>
+      <label><input type="radio" name="q4" value="Лютефиск"> Лютефиск</label>
+      <label><input type="radio" name="q4" value="Сюрстрёмминг"> Сюрстрёмминг</label>
+      <label><input type="radio" name="q4" value="Гравлакс"> Гравлакс</label>
+    </div>
+
+    <div class="question" id="q5">
+      <strong>5. Какой норвежский писатель получил Нобелевскую премию?</strong>
+      <label><input type="radio" name="q5" value="Кнут Гамсун"> Кнут Гамсун</label>
+      <label><input type="radio" name="q5" value="Хенрик Ибсен"> Хенрик Ибсен</label>
+      <label><input type="radio" name="q5" value="Ю Несбё"> Ю Несбё</label>
+    </div>
+
+    <div class="question" id="q6">
+      <strong>6. Какой вид спорта популярен в Норвегии?</strong>
+      <label><input type="radio" name="q6" value="Лыжи"> Лыжи</label>
+      <label><input type="radio" name="q6" value="Футбол"> Футбол</label>
+      <label><input type="radio" name="q6" value="Хоккей"> Хоккей</label>
+    </div>
+
+    <div class="question" id="q7">
+      <strong>7. Какой архипелаг принадлежит Норвегии?</strong>
+      <label><input type="radio" name="q7" value="Шпицберген"> Шпицберген</label>
+      <label><input type="radio" name="q7" value="Фареры"> Фареры</label>
+      <label><input type="radio" name="q7" value="Гренландия"> Гренландия</label>
+    </div>
+
+    <div class="question" id="q8">
+      <strong>8. Какой цвет на флаге Норвегии?</strong>
+      <label><input type="radio" name="q8" value="Красный"> Красный</label>
+      <label><input type="radio" name="q8" value="Зелёный"> Зелёный</label>
+      <label><input type="radio" name="q8" value="Жёлтый"> Жёлтый</label>
+    </div>
+
+    <div class="question" id="q9">
+      <strong>9. Какой норвежский город известен как «ворота в фьорды»?</strong>
+      <label><input type="radio" name="q9" value="Берген"> Берген</label>
+      <label><input type="radio" name="q9" value="Осло"> Осло</label>
+      <label><input type="radio" name="q9" value="Ставангер"> Ставангер</label>
+    </div>
+
+    <div class="question" id="q10">
+      <strong>10. Какой остров находится на севере Норвегии?</strong>
+      <label><input type="radio" name="q10" value="Лофотенские острова"> Лофотенские острова</label>
+      <label><input type="radio" name="q10" value="Сицилия"> Сицилия</label>
+      <label><input type="radio" name="q10" value="Крит"> Крит</label>
+    </div>
+
+    <div class="question" id="q11">
+      <strong>11. Какой норвежский композитор написал «Пер Гюнт»?</strong>
+      <label><input type="radio" name="q11" value="Эдвард Григ"> Эдвард Григ</label>
+      <label><input type="radio" name="q11" value="Бах"> Бах</label>
+      <label><input type="radio" name="q11" value="Моцарт"> Моцарт</label>
+    </div>
+
+    <div class="question" id="q12">
+      <strong>12. Какой день считается национальным праздником Норвегии?</strong>
+      <label><input type="radio" name="q12" value="17 мая"> 17 мая</label>
+      <label><input type="radio" name="q12" value="1 июня"> 1 июня</label>
+      <label><input type="radio" name="q12" value="25 декабря"> 25 декабря</label>
+    </div>
+
+    <button type="submit">Проверить ответы</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    const correctAnswers = {
+      q1: "Осло",
+      q2: "Гейрангер",
+      q3: "Норвежский",
+      q4: "Лютефиск",
+      q5: "Кнут Гамсун",
+      q6: "Лыжи",
+      q7: "Шпицберген",
+      q8: "Красный",
+      q9: "Берген",
+      q10: "Лофотенские острова",
+      q11: "Эдвард Григ",
+      q12: "17 мая"
+    };
+
+    document.getElementById('quiz
